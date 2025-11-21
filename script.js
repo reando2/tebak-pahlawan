@@ -19,6 +19,15 @@
             { question: "Siapakah nama pahlawan ini?", image: "../img/kihajar.jpg", answer: "Ki Hajar Dewantara" || "KiHajar Dewantara"}
         ];
 
+        const backgroundImage = [
+            "img/background/background1.png",
+            "img/background/background2.png",
+            "img/background/background3.png",
+            "img/background/background4.png",
+            "img/background/background5.png",
+            "img/background/background6.png",
+        ];
+
         
 
         function acakSoal(array) {
@@ -35,6 +44,7 @@
             let score = 0;
             let game1Index = 0;
             let game2Index = 0;
+            let backgroundIndex = 0;
             const totalGame1Questions = questionsGame1.length;
             const totalGame2Questions = questionsGame2.length;
             const feedbackDelay = 1500; 
@@ -48,6 +58,17 @@
             const finishGame2Btn = document.getElementById('finish-game2-btn');
             const scoreDisplay1 = document.getElementById('score-display-game1');
             const scoreDisplay2 = document.getElementById('score-display-game2');
+            const body = document.querySelector('body');
+
+            function changeBackground() {
+                body.style.backgroundImage = `url(${backgroundImage[backgroundIndex]})`;
+                backgroundIndex = (backgroundIndex + 1) % backgroundImage.length
+            }
+
+            const intervalDuration = 5000;
+            setInterval(changeBackground, intervalDuration);
+
+            changeBackground()
 
             function loadGame1Question(index) {
                 if (index >= totalGame1Questions) return; 
